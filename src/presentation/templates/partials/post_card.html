@@ -1,0 +1,40 @@
+<div class="card shadow-sm border-0 post-card">
+  <div class="card-header post-card-header d-flex align-items-center gap-2 py-3">
+    <div class="post-avatar">T</div>
+    <div>
+      <div class="fw-bold text-white">Donald J. Trump</div>
+      <div class="text-light opacity-75 small">@{{ result.post.author }}</div>
+    </div>
+    <a
+      href="{{ result.post.url }}"
+      target="_blank"
+      rel="noopener"
+      class="ms-auto btn btn-sm btn-outline-light"
+    >
+      <i class="bi bi-box-arrow-up-right me-1"></i>View post
+    </a>
+  </div>
+
+  <div class="card-body py-4">
+    <p class="post-content mb-3">{{ result.post.content }}</p>
+    <div class="text-muted small">
+      <i class="bi bi-clock me-1"></i>
+      {{ result.post.created_at.strftime('%B %d, %Y at %H:%M UTC') }}
+    </div>
+  </div>
+
+  <div class="card-footer bg-transparent border-top d-flex gap-4 py-2">
+    <span class="post-stat text-muted small">
+      <i class="bi bi-heart me-1 text-danger"></i>
+      {{ "{:,}".format(result.post.likes_count) }}
+    </span>
+    <span class="post-stat text-muted small">
+      <i class="bi bi-repeat me-1 text-success"></i>
+      {{ "{:,}".format(result.post.reblogs_count) }}
+    </span>
+    <span class="post-stat text-muted small">
+      <i class="bi bi-chat me-1 text-primary"></i>
+      {{ "{:,}".format(result.post.replies_count) }}
+    </span>
+  </div>
+</div>

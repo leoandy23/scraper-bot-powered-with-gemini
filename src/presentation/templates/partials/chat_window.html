@@ -1,0 +1,43 @@
+<div class="card shadow-sm border-0 mt-4" id="chat-card">
+  <div class="card-header chat-header d-flex align-items-center gap-2 py-3">
+    <i class="bi bi-chat-dots-fill text-warning fs-5"></i>
+    <div>
+      <div class="fw-bold text-white">Ask the Analyst</div>
+      <div class="text-light opacity-75 small">Chat about this analysis · powered by Gemini</div>
+    </div>
+    <button
+      class="btn btn-sm btn-outline-light ms-auto"
+      id="chat-reset-btn"
+      title="Clear conversation"
+    >
+      <i class="bi bi-trash3"></i>
+    </button>
+  </div>
+
+  <div class="card-body p-0">
+    <!-- Messages -->
+    <div class="chat-messages" id="chat-messages">
+      <div class="message-bubble message-bot">
+        <i class="bi bi-robot me-1"></i>
+        Hi! I've reviewed the analysis. Ask me anything about the market impact
+        of this Trump post — company performance, sector exposure, or geopolitical context.
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input-area border-top p-3">
+      <form id="chat-form" class="d-flex gap-2" autocomplete="off">
+        <input
+          type="text"
+          id="chat-input"
+          class="form-control"
+          placeholder="e.g. Why is AAPL positively affected?"
+          maxlength="500"
+        />
+        <button type="submit" class="btn btn-dark px-4 fw-semibold" id="chat-send-btn">
+          <i class="bi bi-send-fill"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

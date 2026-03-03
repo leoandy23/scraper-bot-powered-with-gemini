@@ -1,0 +1,53 @@
+{% set is_positive = ca.sentiment.value == 'positive' %}
+{% set sentiment_color = 'success' if is_positive else 'danger' %}
+{% set price_positive = ca.company.price_change_pct >= 0 %}
+
+<div class="card shadow-sm border-0 company-card company-card--{{ ca.sentiment.value }} mb-3">
+  <div class="card-body">
+
+    <!-- Header row: symbol + sector + impact badge -->
+    <div class="d-flex align-items-start justify-content-between mb-2">
+      <div>
+        <span class="company-symbol">{{ ca.company.symbol }}</span>
+        <span class="badge bg-secondary ms-2 fw-normal">{{ ca.company.sector }}</span>
+      </div>
+      <span class="badge bg-{{ sentiment_color }} bg-opacity-10 text-{{ sentiment_color }} border border-{{ sentiment_color }} border-opacity-25 fw-semibold">
+        {{ '▲' if is_positive else '▼' }}
+        {{ ca.sentiment.value | upper }}
+      </span>
+    </div>
+
+    <!-- Company name -->
+    <div class="company-name text-muted mb-3">{{ ca.company.name }}</div>
+
+    <!-- Price row -->
+    <div class="d-flex align-items-baseline gap-3 mb-3">
+      <span class="company-price">${{ "%.2f"|format(ca.company.current_price) }}</span>
+      <span class="fw-semibold {{ 'text-success' if price_positive else 'text-danger' }}">
+        {{ '+' if price_positive else '' }}{{ "%.2f"|format(ca.company.price_change_pct) }}%
+        <i class="bi bi-arrow-{{ 'up' if price_positive else 'down' }}-short"></i>
+      </span>
+      {% if ca.company.market_cap %}
+        <span class="text-muted small ms-auto">{{ ca.company.market_cap | market_cap }}</span>
+      {% endif %}
+    </div>
+
+    <!-- Impact score bar -->
+    <div class="mb-1 d-flex justify-content-between align-items-center">
+      <span class="text-muted small">Impact score</span>
+      <span class="fw-semibold text-{{ sentiment_color }} small">{{ "%.0f"|format(ca.impact_score * 100) }}%</span>
+    </div>
+    <div class="progress impact-bar mb-3" role="progressbar">
+      <div
+        class="progress-bar bg-{{ sentiment_color }}"
+        style="width: {{ "%.0f"|format(ca.impact_score * 100) }}%"
+      ></div>
+    </div>
+
+    <!-- Justification -->
+    <p class="justification-text mb-0">
+      <i class="bi bi-quote text-{{ sentiment_color }} me-1"></i>{{ ca.justification }}
+    </p>
+
+  </div>
+</div>

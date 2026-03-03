@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}TRUTH Analyzer — Dashboard{% endblock %}
+
+{% block content %}
+
+{% if not result %}
+<!-- ── Empty state ─────────────────────────────────────────────────── -->
+<div class="d-flex flex-column align-items-center justify-content-center py-5 mt-4 text-center">
+  <i class="bi bi-bar-chart-line display-1 text-secondary mb-3"></i>
+  <h3 class="fw-bold mb-2">No analysis yet</h3>
+  <p class="text-muted mb-4">
+    Click <strong>Analyze Now</strong> to fetch Trump's latest TRUTH Social post
+    and identify the most impacted S&P 500 companies.
+  </p>
+  <form action="/analyze" method="post">
+    <button type="submit" class="btn btn-warning btn-lg fw-semibold px-5">
+      <i class="bi bi-play-fill me-2"></i>Run First Analysis
+    </button>
+  </form>
+</div>
+
+{% else %}
+<!-- ── Dashboard ──────────────────────────────────────────────────── -->
+
+<!-- Meta bar -->
+<div class="d-flex align-items-center gap-2 mt-3 mb-3 text-muted small">
+  <i class="bi bi-check-circle-fill text-success"></i>
+  Last analyzed:
+  <strong class="text-dark">{{ result.analyzed_at.strftime('%b %d, %Y — %H:%M UTC') }}</strong>
+</div>
+
+<!-- Trump post card -->
+{% include "partials/post_card.html" %}
+
+<!-- Market summary -->
+<div class="card shadow-sm border-0 my-3">
+  <div class="card-body">
+    <h6 class="text-uppercase text-muted fw-semibold letter-spacing mb-2">
+      <i class="bi bi-cpu me-1"></i>AI Market Summary
+    </h6>
+    <p class="mb-0 lh-lg">{{ result.summary }}</p>
+  </div>
+</div>
+
+<!-- Company analysis columns -->
+<div class="row g-3 mt-1">
+
+  <!-- Positively affected -->
+  <div class="col-lg-6">
+    <h6 class="fw-semibold mb-3">
+      <span class="badge bg-success me-2">▲ POSITIVE</span>
+      Top 3 Benefited
+    </h6>
+    {% for ca in result.positively_affected %}
+      {% include "partials/company_card.html" %}
+    {% endfor %}
+  </div>
+
+  <!-- Negatively affected -->
+  <div class="col-lg-6">
+    <h6 class="fw-semibold mb-3">
+      <span class="badge bg-danger me-2">▼ NEGATIVE</span>
+      Top 3 Impacted
+    </h6>
+    {% for ca in result.negatively_affected %}
+      {% include "partials/company_card.html" %}
+    {% endfor %}
+  </div>
+
+</div>
+
+<!-- Chat window -->
+{% include "partials/chat_window.html" %}
+
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

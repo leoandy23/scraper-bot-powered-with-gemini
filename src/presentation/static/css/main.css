@@ -1,0 +1,199 @@
+/* ── Variables ──────────────────────────────────────────────────────── */
+:root {
+  --positive: #198754;
+  --negative: #dc3545;
+  --user-bubble: #0d6efd;
+  --bot-bubble: #e9ecef;
+  --chat-bg: #f8f9fa;
+  --card-radius: 0.75rem;
+  --post-header: #1a1a2e;
+}
+
+/* ── Global ─────────────────────────────────────────────────────────── */
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.letter-spacing {
+  letter-spacing: 0.05em;
+}
+
+/* ── Post card ──────────────────────────────────────────────────────── */
+.post-card {
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+
+.post-card-header {
+  background: var(--post-header);
+}
+
+.post-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e9ecef;
+  color: #1a1a2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.post-content {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.post-stat {
+  font-size: 0.85rem;
+}
+
+/* ── Company cards ──────────────────────────────────────────────────── */
+.company-card {
+  border-radius: var(--card-radius);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border-left: 4px solid transparent !important;
+}
+
+.company-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.company-card--positive {
+  border-left-color: var(--positive) !important;
+}
+
+.company-card--negative {
+  border-left-color: var(--negative) !important;
+}
+
+.company-symbol {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #1a1a2e;
+}
+
+.company-name {
+  font-size: 0.9rem;
+}
+
+.company-price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #212529;
+}
+
+.impact-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #e9ecef;
+}
+
+.justification-text {
+  font-size: 0.875rem;
+  color: #495057;
+  line-height: 1.6;
+}
+
+/* ── Chat ───────────────────────────────────────────────────────────── */
+#chat-card {
+  border-radius: var(--card-radius);
+  overflow: hidden;
+}
+
+.chat-header {
+  background: #212529;
+}
+
+.chat-messages {
+  height: 420px;
+  overflow-y: auto;
+  padding: 1.25rem;
+  background: var(--chat-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for chat */
+.chat-messages::-webkit-scrollbar {
+  width: 5px;
+}
+.chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #ced4da;
+  border-radius: 10px;
+}
+
+.message-bubble {
+  max-width: 78%;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.message-user {
+  background: var(--user-bubble);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 0.25rem;
+}
+
+.message-bot {
+  background: var(--bot-bubble);
+  color: #212529;
+  align-self: flex-start;
+  border-bottom-left-radius: 0.25rem;
+}
+
+.message-error {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffc107;
+}
+
+/* Typing indicator */
+.typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.25rem 0;
+}
+
+.typing-dots span {
+  width: 8px;
+  height: 8px;
+  background: #adb5bd;
+  border-radius: 50%;
+  animation: typing-blink 1.4s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing-blink {
+  0%, 80%, 100% { opacity: 0.2; transform: scale(0.9); }
+  40%           { opacity: 1;   transform: scale(1.1); }
+}
+
+.chat-input-area {
+  background: #fff;
+}
